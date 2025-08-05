@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Augment Africa | Investment Opportunity Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: The SPA is designed as a narrative dashboard that guides investors from the global macro-problem to our specific micro-solution. The structure is thematic: 1. A hero section stating the core thesis. 2. An overview of global transformative trends to set the context. 3. A deep dive into the "Augmentation vs. Replacement" concept, which is central to the investment. 4. A focus on high-potential African sectors, making the opportunity tangible. 5. A visualization of the skills gap, justifying the need for our talent pipeline. 6. A clear presentation of our "Flywheel" business model as the solution. This non-linear, thematic structure is more persuasive and user-friendly than mirroring the report's chapter layout, allowing investors to grasp the investment thesis logically and interactively. Key interactions include tab-based navigation, chart filtering, and hover-over data reveals to keep the user engaged. -->
+    <!-- Visualization & Content Choices: Report Info: Shifting human-machine task share -> Goal: Demonstrate the rise of collaborative work -> Viz: Doughnut Chart (Chart.js) -> Interaction: Hover to see percentages -> Justification: A doughnut chart is excellent for showing part-to-whole relationships and comparing two states (2025 vs. 2030) clearly. Report Info: Fastest growing/declining skills -> Goal: Highlight the skills gap -> Viz: Horizontal Bar Chart (Chart.js) -> Interaction: Filter buttons for skill categories -> Justification: Bar charts are best for comparing rankings. Filtering allows users to explore the data without being overwhelmed. Report Info: Job growth in specific sectors -> Goal: Pinpoint investment-worthy industries -> Viz: Bubble Chart (Chart.js) -> Interaction: Hover for details on job growth and augmentation preference -> Justification: A bubble chart can encode multiple data dimensions (growth, augmentation score, industry) in a single, compelling visual. All choices use Canvas via Chart.js, confirming NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F4; /* Warm Neutral: stone-100 */
+            color: #44403C; /* Dark Neutral: stone-700 */
+        }
+        .accent-bg { background-color: #4F46E5; } /* Accent: indigo-600 */
+        .accent-text { color: #4F46E5; }
+        .accent-border { border-color: #4F46E5; }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flywheel-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid #E5E7EB;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .flywheel-arrow {
+            position: absolute;
+            color: #9CA3AF;
+            font-size: 2rem;
+        }
+        a {
+            color: #4F46E5; /* Indigo-600 */
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold accent-text mb-2">Augment Africa</h1>
+            <p class="text-lg md:text-xl text-stone-600">Turning Africa's Demographic Dividend into its Digital Dividend: An Interactive Investment Thesis</p>
+            <p class="text-sm text-stone-500 mt-2">
+                <a href="http://www.weforum.org/reports/the-future-of-jobs-report-2025" target="_blank" rel="noopener noreferrer">World Economic Forum's Future of Jobs Report 2025</a>
+            </p>
+        </header>
+
+        <main class="space-y-12">
+
+            <!-- Section 1: The Global Shift -->
+            <section id="global-shift" class="card p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-1">The Tectonic Shift: A World in Transformation</h2>
+                <p class="text-stone-600 mb-6">The report identifies several macrotrends reshaping the global labor market. Understanding these trends is key to identifying the opportunity in Africa. The most transformative force is technology, but economic and social factors create the landscape for disruption.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="p-5 rounded-lg bg-stone-50 border border-stone-200">
+                        <h3 class="font-semibold text-lg mb-2 flex items-center">
+                            <span class="text-indigo-500 mr-2">&#9881;</span> Technological Change
+                        </h3>
+                        <p class="text-sm text-stone-600">Broadening digital access and AI advancements are the top drivers of business transformation. 86% of employers expect AI to significantly impact their business by 2030.</p>
+                    </div>
+                    <div class="p-5 rounded-lg bg-stone-50 border border-stone-200">
+                        <h3 class="font-semibold text-lg mb-2 flex items-center">
+                            <span class="text-green-500 mr-2">&#127793;</span> Green Transition
+                        </h3>
+                        <p class="text-sm text-stone-600">Climate change mitigation and adaptation are the 3rd and 6th most transformative trends, creating massive demand for green jobs like Renewable Energy Engineers.</p>
+                    </div>
+                    <div class="p-5 rounded-lg bg-stone-50 border border-stone-200">
+                        <h3 class="font-semibold text-lg mb-2 flex items-center">
+                            <span class="text-blue-500 mr-2">&#129482;</span> Demographic Shifts
+                        </h3>
+                        <p class="text-sm text-stone-600">Africa's growing working-age population contrasts with aging populations elsewhere, creating a unique demographic dividend and a vast, untapped talent pool.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Augmentation vs. Replacement -->
+            <section id="augmentation" class="card p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-1">The Core Opportunity: Augmentation, Not Replacement</h2>
+                <p class="text-stone-600 mb-6">The fear of AI is job replacement. The reality, and the core of our thesis, is job augmentation. The future of work is a partnership between human talent and intelligent machines. The report's data on the shifting human-machine frontier for tasks makes this clear.</p>
+                <div class="chart-container">
+                    <canvas id="humanMachineChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-stone-500 mt-4">By 2030, the share of tasks done via human-machine collaboration will grow to 33%, equal to tasks done by humans alone. This is the space where "Augmented Professionals" will thrive.</p>
+            </section>
+
+            <!-- Section 3: High-Potential Sectors in Africa -->
+            <section id="sectors" class="card p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-1">Africa's High-Growth Sectors for Augmentation</h2>
+                <p class="text-stone-600 mb-6">The report reveals that some industries are far more inclined to augment their workforce with technology rather than automate it. These sectors align perfectly with Africa's strengths and needs, representing prime investment targets.</p>
+                <div class="chart-container" style="height: 400px; max-height: 500px;">
+                    <canvas id="sectorsChart"></canvas>
+                </div>
+                 <p class="text-center text-sm text-stone-500 mt-4">Bubble size represents projected absolute job growth. Hover over bubbles for details.</p>
+            </section>
+
+            <!-- Section 4: The Skills Imperative -->
+            <section id="skills" class="card p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-1">The Skills Imperative: Bridging the Gap</h2>
+                <p class="text-stone-600 mb-6">The single biggest barrier to transformation is the skills gap. Our model directly addresses this by training talent for the fastest-growing roles while helping them transition from roles in decline. The data shows a clear demand for a new blend of cognitive, technological, and self-efficacy skills.</p>
+                <div class="mb-4 text-center">
+                    <button id="show-growing-btn" class="py-2 px-4 accent-bg text-white rounded-md shadow-sm text-sm font-medium">Fastest Growing Skills</button>
+                    <button id="show-declining-btn" class="py-2 px-4 bg-stone-200 text-stone-700 rounded-md shadow-sm text-sm font-medium">Fastest Declining Roles</button>
+                </div>
+                <div class="chart-container" style="height: 450px; max-height: 600px;">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </section>
+            
+            <!-- Section 5: The Solution Flywheel -->
+            <section id="solution" class="card p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-center mb-1">Our Solution: The Augment Africa Flywheel</h2>
+                <p class="text-stone-600 text-center mb-8">We've built a synergistic ecosystem that solves both sides of the market failure: the skills gap for talent and the growth gap for businesses.</p>
+                <div class="relative flex items-center justify-center min-h-[350px] md:min-h-[400px]">
+                    <div class="w-64 h-64 md:w-80 md:h-80 border-4 border-dashed border-stone-300 rounded-full"></div>
+                    
+                    <div class="flywheel-step absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2" style="top: 10%;">1. Identify Market Demand</div>
+                    <div class="flywheel-arrow absolute" style="top: 25%; left: 65%; transform: rotate(45deg);">&#10142;</div>
+                    
+                    <div class="flywheel-step absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2" style="right: 10%;">2. Recruit & Train Augmented Talent</div>
+                    <div class="flywheel-arrow absolute" style="top: 65%; left: 65%; transform: rotate(135deg);">&#10142;</div>
+
+                    <div class="flywheel-step absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2" style="bottom: 10%;">3. Deliver AI-Powered Growth Services to SMEs</div>
+                    <div class="flywheel-arrow absolute" style="top: 65%; left: 35%; transform: rotate(225deg);">&#10142;</div>
+
+                    <div class="flywheel-step absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2" style="left: 10%;">4. Fuel the Cycle with Revenue & Data</div>
+                    <div class="flywheel-arrow absolute" style="top: 25%; left: 35%; transform: rotate(315deg);">&#10142;</div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 pt-8 border-t border-stone-200">
+            <p class="text-stone-600">&copy; 2025 Augment Africa. A data-driven investment for a continent's future.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // Chart 1: Human-Machine Frontier
+            const humanMachineCtx = document.getElementById('humanMachineChart').getContext('2d');
+            new Chart(humanMachineCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Humans Alone', 'Human-Machine Collaboration', 'Technology Alone'],
+                    datasets: [{
+                        label: '2025 Task Share',
+                        data: [47, 30, 22],
+                        backgroundColor: ['#A8A29E', '#818CF8', '#C7D2FE'], // stone-400, indigo-400, indigo-200
+                        borderColor: '#F5F5F4',
+                        borderWidth: 4,
+                    }, {
+                        label: '2030 Task Share',
+                        data: [33, 33, 34],
+                        backgroundColor: ['#78716C', '#4F46E5', '#A5B4FC'], // stone-500, indigo-600, indigo-300
+                        borderColor: '#F5F5F4',
+                        borderWidth: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: {
+                            display: true,
+                            text: 'Shift in How Tasks are Completed: 2025 vs 2030',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: High-Potential Sectors
+            const sectorsCtx = document.getElementById('sectorsChart').getContext('2d');
+            new Chart(sectorsCtx, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'Medical & Healthcare',
+                        data: [{ x: 7.5, y: 35, r: 30 }],
+                        backgroundColor: 'rgba(239, 68, 68, 0.7)' // red-500
+                    }, {
+                        label: 'Agriculture & Fishing',
+                        data: [{ x: 8.5, y: 68, r: 40 }],
+                        backgroundColor: 'rgba(34, 197, 94, 0.7)' // green-500
+                    }, {
+                        label: 'Education & Training',
+                        data: [{ x: 7, y: 48, r: 25 }],
+                        backgroundColor: 'rgba(59, 130, 246, 0.7)' // blue-500
+                    }, {
+                        label: 'Government & Public Sector',
+                        data: [{ x: 8, y: 52, r: 15 }],
+                        backgroundColor: 'rgba(139, 92, 246, 0.7)' // violet-500
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Sector Analysis: Job Growth vs. Augmentation Focus',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const value = context.raw;
+                                    return `${label}: Augmentation Score: ${value.x}, Job Growth Score: ${value.y}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Projected Absolute Job Growth (Score)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Preference for Augmentation over Automation (Score)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Skills Chart
+            const skillsCtx = document.getElementById('skillsChart').getContext('2d');
+            const growingSkillsData = {
+                labels: ['AI and big data', 'Creative thinking', 'Analytical thinking', 'Technological literacy', 'Curiosity & lifelong learning', 'Resilience, flexibility & agility'],
+                datasets: [{
+                    label: 'Net Increase in Importance (%)',
+                    data: [87, 66, 65, 66, 61, 66],
+                    backgroundColor: '#4F46E5',
+                    borderColor: '#4338CA',
+                    borderWidth: 1
+                }]
+            };
+            const decliningRolesData = {
+                labels: ['Cashiers and Ticket Clerks', 'Administrative Assistants', 'Data Entry Clerks', 'Accounting & Payroll Clerks', 'Bank Tellers', 'Postal Service Clerks'],
+                datasets: [{
+                    label: 'Net Decline in Jobs (%)',
+                    data: [-25, -23, -28, -22, -30, -35],
+                    backgroundColor: '#D6D3D1', // stone-300
+                    borderColor: '#A8A29E', // stone-400
+                    borderWidth: 1
+                }]
+            };
+
+            let skillsChart = new Chart(skillsCtx, {
+                type: 'bar',
+                data: growingSkillsData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Fastest Growing Skills by 2030',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${context.dataset.label}: ${context.raw}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Net Change (%)' }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('show-growing-btn').addEventListener('click', () => {
+                skillsChart.data = growingSkillsData;
+                skillsChart.options.plugins.title.text = 'Fastest Growing Skills by 2030';
+                skillsChart.update();
+                document.getElementById('show-growing-btn').classList.add('accent-bg', 'text-white');
+                document.getElementById('show-growing-btn').classList.remove('bg-stone-200', 'text-stone-700');
+                document.getElementById('show-declining-btn').classList.add('bg-stone-200', 'text-stone-700');
+                document.getElementById('show-declining-btn').classList.remove('accent-bg', 'text-white');
+            });
+
+            document.getElementById('show-declining-btn').addEventListener('click', () => {
+                skillsChart.data = decliningRolesData;
+                skillsChart.options.plugins.title.text = 'Fastest Declining Roles by 2030';
+                skillsChart.update();
+                document.getElementById('show-declining-btn').classList.add('accent-bg', 'text-white');
+                document.getElementById('show-declining-btn').classList.remove('bg-stone-200', 'text-stone-700');
+                document.getElementById('show-growing-btn').classList.add('bg-stone-200', 'text-stone-700');
+                document.getElementById('show-growing-btn').classList.remove('accent-bg', 'text-white');
+            });
+
+        });
+    </script>
+</body>
+</html>
